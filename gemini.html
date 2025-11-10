@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIプログラミング学習コミュニティ「創理」</title>
+    <meta name="description" content="AIプログラミング学習コミュニティ「創理」は、最新のAI技術とプログラミングスキルを習得し、実践で活かせるプロフェッショナルを育成します。">
+    
+    <!-- OGP設定 -->
+    <meta property="og:title" content="AIプログラミング学習コミュニティ「創理」">
+    <meta property="og:description" content="AIプログラミング学習コミュニティ「創理」は、最新のAI技術とプログラミングスキルを習得し、実践で活かせるプロフェッショナルを育成します。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/gemini.html"> <!-- 実際のアドレスに変更してね -->
+    <meta property="og:image" content="https://example.com/images/ogp.jpg"> <!-- 適切な画像アドレスに変更してね -->
+    <meta property="og:site_name" content="創理">
+    <meta property="og:locale" content="ja_JP">
+
+    <!-- Twitter Card設定 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@souri_ai"> <!-- コミュニティのTwitterアカウントがあれば設定してね -->
+    <meta name="twitter:title" content="AIプログラミング学習コミュニティ「創理」">
+    <meta name="twitter:description" content="AIプログラミング学習コミュニティ「創理」は、最新のAI技術とプログラミングスキルを習得し、実践で活かせるプロフェッショナルを育成します。">
+    <meta name="twitter:image" content="https://example.com/images/twitter_card.jpg"> <!-- 適切な画像アドレスに変更してね -->
+
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50E3C2;
+            --text-color: #333;
+            --background-color: #F8F8F8;
+            --white-color: #FFF;
+            --gray-light: #EEE;
+            --gray-dark: #666;
+        }
+
+        /* 基本スタイル */
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1em;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            position: relative;
+            padding-bottom: 0.5em;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 0.5em auto 0;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white-color);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #3EC7AE; /* secondary-colorの少し濃い色 */
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--white-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #6A5ACD 100%); /* 少しグラデーションを追加 */
+            color: var(--white-color);
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden; /* 疑似要素がはみ出さないように */
+        }
+
+        .hero::before { /* 背景の装飾 */
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: moveTopLeft 10s infinite alternate;
+        }
+
+        .hero::after { /* 背景の装飾 */
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: moveBottomRight 12s infinite alternate;
+        }
+
+        @keyframes moveTopLeft {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        @keyframes moveBottomRight {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+
+        .hero h1 {
+            color: var(--white-color);
+            font-size: 3.5em;
+            margin-bottom: 0.5em;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+        }
+
+        /* セクション共通スタイル */
+        section {
+            padding: 60px 0;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--gray-light);
+        }
+
+        /* 特徴セクション */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-item h3 {
+            color: var(--primary-color);
+            font-size: 1.6em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: var(--gray-dark);
+            font-size: 1em;
+        }
+
+        /* 学習内容セクション */
+        .curriculum-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 40px;
+        }
+
+        .curriculum-list li {
+            background-color: var(--white-color);
+            border: 1px solid var(--gray-light);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .curriculum-list li strong {
+            color: var(--primary-color);
+            font-size: 1.2em;
+            flex-basis: 30%;
+            min-width: 120px;
+        }
+
+        .curriculum-list li span {
+            flex-grow: 1;
+        }
+
+        /* 参加者の声セクション */
+        .testimonial-carousel {
+            display: flex;
+            overflow-x: auto; /* スマホでスワイプできるように */
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .testimonial-item {
+            flex: 0 0 90%; /* スマホでは90%の幅 */
+            max-width: 450px; /* デスクトップでは最大幅 */
+            scroll-snap-align: start;
+            background-color: var(--white-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            color: var(--gray-dark);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-color);
+            text-align: right;
+        }
+
+        /* FAQセクション */
+        .faq-item {
+            background-color: var(--white-color);
+            border: 1px solid var(--gray-light);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 18px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+            color: var(--gray-dark);
+            display: none;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .faq-question.active + .faq-answer {
+            display: block;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+
+        /* フッター */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-social a {
+            color: var(--white-color);
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* レスポンシブデザイン */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 5px 0;
+            }
+
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .curriculum-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+
+            .curriculum-list li strong {
+                margin-bottom: 5px;
+            }
+
+            .testimonial-item {
+                flex: 0 0 100%; /* スマホでは100%の幅 */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 60px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9em;
+            }
+            
+            h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content container">
+            <div class="logo">創理</div>
+            <nav>
+                <ul>
+                    <li><a href="#features">特徴</a></li>
+                    <li><a href="#curriculum">学習内容</a></li>
+                    <li><a href="#testimonials">参加者の声</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">参加する</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>AI時代を切り拓く！<br>次世代プログラマーを育成する「創理」</h1>
+                <p>最新のAI技術と実践的なプログラミングスキルを、<br>最高の仲間と共に習得しませんか？</p>
+                <a href="#contact" class="btn">今すぐ参加する</a>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <h2>「創理」が選ばれる理由</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>最先端のAI技術を習得</h3>
+                        <p>生成AI、機械学習、深層学習など、市場が求める最新AI技術を網羅的に学習します。理論と実践のバランスを重視し、現場で役立つスキルを磨きます。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>実践的なプロジェクト学習</h3>
+                        <p>学ぶだけでなく、実際にAIサービスやアプリケーションを開発するプロジェクトを通して、問題解決能力とチーム開発スキルを養います。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>経験豊富なメンター陣</h3>
+                        <p>現役のAIエンジニアや研究者がメンターとして在籍。個別の質問対応からキャリア相談まで、あなたの成長を強力にサポートします。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>活発なコミュニティ活動</h3>
+                        <p>勉強会、ハッカソン、交流イベントなどを通じて、仲間と知識を共有し、刺激し合える環境を提供。一生涯のネットワークを築きましょう。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="curriculum">
+            <div class="container">
+                <h2>学習内容</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">「創理」では、初心者から上級者まで、それぞれのレベルに合わせた充実したカリキュラムを用意しています。</p>
+                <ul class="curriculum-list">
+                    <li><strong>基礎プログラミング</strong> <span>Pythonの基本からデータ構造、アルゴリズムまで基礎を徹底。</span></li>
+                    <li><strong>機械学習の基礎</strong> <span>統計学、線形代数、Scikit-learnを用いた基本的な機械学習モデルの実装。</span></li>
+                    <li><strong>深層学習とフレームワーク</strong> <span>TensorFlow/PyTorchを使ったニューラルネットワーク、CNN, RNN, Transformer。</span></li>
+                    <li><strong>生成AI入門</strong> <span>GAN, VAE, Diffusionモデルの理解と実装、最新の生成AIトレンド。</span></li>
+                    <li><strong>実践プロジェクト</strong> <span>チームでのAIサービス開発、GitHubを活用したバージョン管理、デプロイ。</span></li>
+                    <li><strong>キャリア支援</strong> <span>ポートフォリオ作成、模擬面接、企業紹介など、あなたのキャリアをサポート。</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2>参加者の声</h2>
+                <div class="testimonial-carousel">
+                    <div class="testimonial-item">
+                        <p>「創理」に参加して、AIに対する漠然とした憧れが確かなスキルに変わりました。メンターの方々が親身に相談に乗ってくださり、難しい内容も楽しく学ぶことができました。今では自信を持ってAI開発に取り組んでいます！</p>
+                        <div class="testimonial-author">― 山田 太郎さん (20代・プログラマー)</div>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>異業種からの転職を考えていたのですが、「創理」の実践的なカリキュラムのおかげで、未経験でしたがAIエンジニアとしての第一歩を踏み出せました。コミュニティの仲間との交流も大きな支えになりました。</p>
+                        <div class="testimonial-author">― 佐藤 花子さん (30代・元営業職)</div>
+                    </div>
+                    <div class="testimonial-item">
+                        <p>最新の技術動向にキャッチアップできる環境が本当に素晴らしいです。毎週の勉強会やハッカソンで、自分のスキルを試すだけでなく、他の参加者から学ぶことも多く、常に刺激を受けています。AIの未来を共に創る、最高の場所です！</p>
+                        <div class="testimonial-author">― 鈴木 健太さん (20代・大学生)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <h2>よくある質問</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">プログラミング未経験でも参加できますか？</div>
+                        <div class="faq-answer">はい、ご参加いただけます。基礎からの丁寧なカリキュラムを用意しておりますので、ご安心ください。</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">学習時間はどれくらい必要ですか？</div>
+                        <div class="faq-answer">週に10時間〜15時間程度の学習時間を推奨しておりますが、ご自身のペースに合わせて調整可能です。</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">費用はどれくらいかかりますか？</div>
+                        <div class="faq-answer">料金プランについては、後日詳細を公開いたします。無料体験期間も設ける予定です。</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">卒業後のキャリアパスは？</div>
+                        <div class="faq-answer">AIエンジニア、データサイエンティスト、機械学習エンジニアなど、幅広いキャリアを目指せます。キャリアサポートも充実しております。</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="background-color: var(--primary-color); color: var(--white-color); text-align: center;">
+            <div class="container">
+                <h2>あなたも「創理」で、<br>AIプログラマーとしての未来を切り拓きませんか？</h2>
+                <p>まずは説明会にご参加いただくか、無料相談をご利用ください。</p>
+                <a href="#" class="btn" style="background-color: var(--secondary-color);">無料説明会に申し込む</a>
+                <a href="#" class="btn" style="background-color: transparent; border: 2px solid var(--white-color); margin-left: 20px;">資料をダウンロードする</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-social">
+                <!-- SNSアイコンなどをここに追加してね -->
+                <!-- 例: <a href="#"><i class="fab fa-twitter"></i></a> -->
+            </div>
+            <p>&copy; 2025 創理. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    question.classList.toggle('active');
+                    const answer = question.nextElementSibling;
+                    if (question.classList.contains('active')) {
+                        answer.style.display = 'block';
+                    } else {
+                        answer.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>創理 | AIプログラミング学習コミュニティ</title>
+    <meta
+      name="description"
+      content="創理は、AIプログラミングを学ぶ仲間と伴走しながら成長できるオンラインコミュニティです。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="創理 | AIプログラミング学習コミュニティ" />
+    <meta
+      property="og:description"
+      content="創理は、AIプログラミングを学ぶ仲間と伴走しながら成長できるオンラインコミュニティです。"
+    />
+    <meta property="og:url" content="https://sori.community/" />
+    <meta property="og:image" content="https://sori.community/assets/ogp.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #050510;
+        --bg-soft: rgba(17, 30, 65, 0.6);
+        --primary: #82e0ff;
+        --accent: #ff8ce3;
+        --text-main: #f8fbff;
+        --text-muted: rgba(248, 251, 255, 0.7);
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.12);
+        font-family: "Inter", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, rgba(130, 224, 255, 0.1), transparent 50%) var(--bg);
+        color: var(--text-main);
+        line-height: 1.7;
+      }
+
+      header {
+        padding: 1.5rem clamp(1.25rem, 4vw, 4rem);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+
+      .cta-link {
+        padding: 0.7rem 1.4rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--text-main);
+        transition: border-color 0.2s, color 0.2s;
+      }
+
+      .cta-link.primary {
+        border: none;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #051726;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(130, 224, 255, 0.3);
+      }
+
+      .cta-link:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .hero {
+        padding: 4rem clamp(1.25rem, 6vw, 6rem);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.4rem, 5vw, 3.8rem);
+        margin: 0 0 1.5rem;
+        line-height: 1.2;
+      }
+
+      .hero-copy p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      .hero-visual {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(130, 224, 255, 0.2), rgba(255, 140, 227, 0.15));
+        border: 1px solid var(--border);
+        overflow: hidden;
+      }
+
+      .hero-visual canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.08) 1px,
+          transparent 1px,
+          transparent 16px
+        );
+        animation: slide 10s linear infinite;
+      }
+
+      @keyframes slide {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-100%);
+        }
+      }
+
+      main {
+        padding: 0 clamp(1.25rem, 6vw, 6rem) 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      section {
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2.5rem;
+        background: var(--card-bg);
+        backdrop-filter: blur(16px);
+      }
+
+      section h2 {
+        margin-top: 0;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .feature-card {
+        padding: 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(130, 224, 255, 0.15);
+        color: var(--primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .curriculum {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+
+      .curriculum li {
+        list-style: none;
+        padding: 1rem;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .cta {
+        text-align: center;
+      }
+
+      .cta p {
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(5, 5, 16, 0.6);
+        color: var(--text-main);
+        font-size: 1rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem;
+        font-size: 1rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: #051726;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(130, 224, 255, 0.25);
+      }
+
+      footer {
+        padding: 2rem;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .hero {
+          padding-top: 2rem;
+        }
+
+        section {
+          padding: 2rem 1.5rem;
+        }
+
+        form {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">創理 SORI</div>
+      <a class="cta-link" href="#curriculum">プログラムを見る</a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill">AI × Programming</div>
+        <h1>
+          未来の開発をリードする
+          <br />
+          AIプログラマーを育てるコミュニティ
+        </h1>
+        <p>
+          創理は、AIプロダクト開発に必要な知識・実装力・仲間をひとつにするオンライン学習空間。
+          実務志向のカリキュラムと専属メンターが、あなたの挑戦を後押しします。
+        </p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+          <a class="cta-link primary" href="#contact">無料相談を予約</a>
+          <a class="cta-link" href="#community">コミュニティの様子</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <main>
+      <section id="community">
+        <h2>創理で広がる学び</h2>
+        <div class="features">
+          <article class="feature-card">
+            <h3>共同開発スプリント</h3>
+            <p>
+              2週間ごとにテーマが変わるスプリントで、仲間と一緒にAIアプリを開発。コードレビューで実務感を磨きます。
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>専属メンター常駐</h3>
+            <p>
+              MLエンジニア/フロントエンドのメンターが日次でフィードバック。詰まりやすいポイントを素早く解決できます。
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>成果公開サポート</h3>
+            <p>
+              TechブログやLT会での発信を伴走支援。履歴書・ポートフォリオへの落とし込みまでサポートします。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="curriculum">
+        <div class="pill">Curriculum</div>
+        <h2>4ステップでAIプロダクト開発を習得</h2>
+        <ul class="curriculum">
+          <li>
+            <strong>Step 1 | Foundations</strong>
+            <p>Python・データ前処理・Gitをマスターし、開発基盤を固めます。</p>
+          </li>
+          <li>
+            <strong>Step 2 | Core AI</strong>
+            <p>LLM・ディープラーニングの基礎理論と実装パターンを身につけます。</p>
+          </li>
+          <li>
+            <strong>Step 3 | Product Build</strong>
+            <p>API設計からUI実装まで、AI SaaSを通しで作り上げます。</p>
+          </li>
+          <li>
+            <strong>Step 4 | Deploy & Launch</strong>
+            <p>クラウドデプロイとユーザーテストで、実サービスを磨き込みます。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>参加者の声</h2>
+        <div class="features">
+          <article class="feature-card">
+            <p>
+              「AIプロダクトに挑戦したかったですが、何から手を付けるか迷っていました。創理は実装重視で、週1のメンタリングが軌道修正してくれるので継続できています。」
+            </p>
+            <strong>フロントエンドエンジニア / Haruka</strong>
+          </article>
+          <article class="feature-card">
+            <p>
+              「共同開発スプリントで、チーム開発の進め方からレビュー文化まで丸ごと学べました。転職活動でもポートフォリオが強い武器になっています。」
+            </p>
+            <strong>データサイエンティスト志望 / Kota</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="pill">Join us</div>
+        <h2>まずは無料相談でコミュニティを体験</h2>
+        <p>参加目的をヒアリングしながら、最適な学習プランをご提案します。お気軽にお問い合わせください。</p>
+        <form>
+          <input type="text" name="name" placeholder="お名前" required />
+          <input type="email" name="email" placeholder="メールアドレス" required />
+          <textarea name="message" rows="4" placeholder="ご相談内容" required></textarea>
+          <button type="submit">相談を申し込む</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>© 2025 創理 / AI Programming Community</footer>
+  </body>
+</html>

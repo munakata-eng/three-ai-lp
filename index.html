@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Web Collection</title>
+    <meta name="description" content="Gemini / Claude / Codex の3つのLPへ素早くアクセスできるポータルページ。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Web Collection" />
+    <meta property="og:description" content="Gemini / Claude / Codex の3つのLPへ素早くアクセスできるポータルページ。" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="https://example.com/ogp.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        font-family: "Segoe UI", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        --bg: #f6f8fb;
+        --text: #1f2933;
+        --accent: #2563eb;
+        --card-bg: #fff;
+        --border: #e1e7ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header,
+      footer {
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      header h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+      }
+
+      header p {
+        margin: 0;
+        color: #4b5563;
+      }
+
+      main {
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: 2rem clamp(1rem, 5vw, 3rem) 3rem;
+        flex: 1;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+
+      a.card {
+        display: block;
+        padding: 2rem;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--card-bg);
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      a.card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+      }
+
+      .card h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.5rem;
+      }
+
+      .card span {
+        display: inline-block;
+        padding: 0.2rem 0.8rem;
+        border-radius: 50px;
+        background: rgba(37, 99, 235, 0.1);
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      footer {
+        font-size: 0.9rem;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>AI Web Collection</h1>
+      <p>3つのLPを用途に合わせてチェックできます。</p>
+    </header>
+
+    <main>
+      <div class="grid">
+        <a class="card" href="gemini.html">
+          <span>Gemini</span>
+          <h2>Gemini</h2>
+          <p>Google Geminiにフォーカスしたモダンな紹介ページ。</p>
+        </a>
+        <a class="card" href="claude.html">
+          <span>Claude</span>
+          <h2>Claude</h2>
+          <p>Claudeの特徴やユースケースをまとめたLP。</p>
+        </a>
+        <a class="card" href="codex.html">
+          <span>Codex</span>
+          <h2>Codex</h2>
+          <p>AIプログラミング学習コミュニティ「創理」のLP。</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>© 2025 AI Web Collection</footer>
+  </body>
+</html>
