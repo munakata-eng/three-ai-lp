@@ -27,13 +27,14 @@
 
     <style>
         :root {
-            --primary-color: #4A90E2;
-            --secondary-color: #50E3C2;
-            --text-color: #333;
-            --background-color: #F8F8F8;
+            --primary-color: #2c3e50; /* ダークブルー */
+            --secondary-color: #1abc9c; /* ティールグリーン */
+            --accent-color: #e67e22; /* オレンジ */
+            --text-color: #34495e; /* ダークグレー */
+            --background-color: #ecf0f1; /* オフホワイト */
             --white-color: #FFF;
-            --gray-light: #EEE;
-            --gray-dark: #666;
+            --gray-light: #f8f9f9;
+            --gray-dark: #7f8c8d; /* 少し明るいグレー */
         }
 
         /* 基本スタイル */
@@ -90,7 +91,7 @@
 
         .btn {
             display: inline-block;
-            background-color: var(--secondary-color);
+            background-color: var(--accent-color);
             color: var(--white-color);
             padding: 15px 30px;
             border-radius: 5px;
@@ -102,7 +103,7 @@
         }
 
         .btn:hover {
-            background-color: #3EC7AE; /* secondary-colorの少し濃い色 */
+            background-color: #d35400; /* accent-colorの少し濃い色 */
         }
 
         /* ヘッダー */
@@ -149,24 +150,26 @@
 
         /* ヒーローセクション */
         .hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, #6A5ACD 100%); /* 少しグラデーションを追加 */
+            background-image: url('images/ai-generated-8674235_640.png');
+            background-size: cover;
+            background-position: center;
             color: var(--white-color);
             text-align: center;
             padding: 100px 20px;
             position: relative;
             overflow: hidden; /* 疑似要素がはみ出さないように */
+            z-index: 1;
         }
 
-        .hero::before { /* 背景の装飾 */
+        .hero::before {
             content: '';
             position: absolute;
-            top: -50px;
-            left: -50px;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: moveTopLeft 10s infinite alternate;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.7); /* primary-colorの透過色 */
+            z-index: -1;
         }
 
         .hero::after { /* 背景の装飾 */
@@ -475,22 +478,22 @@
                 <h2>「創理」が選ばれる理由</h2>
                 <div class="features-grid">
                     <div class="feature-item">
-                        <i class="fas fa-robot fa-3x" style="color: var(--primary-color);"></i>
+                        <i class="fas fa-robot fa-3x" style="color: var(--secondary-color);"></i>
                         <h3>最先端のAI技術を習得</h3>
                         <p>生成AI、機械学習、深層学習など、市場が求める最新AI技術を網羅的に学習します。理論と実践のバランスを重視し、現場で役立つスキルを磨きます。</p>
                     </div>
                     <div class="feature-item">
-                        <i class="fas fa-laptop-code fa-3x" style="color: var(--primary-color);"></i>
+                        <i class="fas fa-laptop-code fa-3x" style="color: var(--secondary-color);"></i>
                         <h3>実践的なプロジェクト学習</h3>
                         <p>学ぶだけでなく、実際にAIサービスやアプリケーションを開発するプロジェクトを通して、問題解決能力とチーム開発スキルを養います。</p>
                     </div>
                     <div class="feature-item">
-                        <i class="fas fa-chalkboard-teacher fa-3x" style="color: var(--primary-color);"></i>
+                        <i class="fas fa-chalkboard-teacher fa-3x" style="color: var(--secondary-color);"></i>
                         <h3>経験豊富なメンター陣</h3>
                         <p>現役のAIエンジニアや研究者がメンターとして在籍。個別の質問対応からキャリア相談まで、あなたの成長を強力にサポートします。</p>
                     </div>
                     <div class="feature-item">
-                        <i class="fas fa-users fa-3x" style="color: var(--primary-color);"></i>
+                        <i class="fas fa-users fa-3x" style="color: var(--secondary-color);"></i>
                         <h3>活発なコミュニティ活動</h3>
                         <p>勉強会、ハッカソン、交流イベントなどを通じて、仲間と知識を共有し、刺激し合える環境を提供。一生涯のネットワークを築きましょう。</p>
                     </div>
@@ -503,12 +506,12 @@
                 <h2>学習内容</h2>
                 <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">「創理」では、初心者から上級者まで、それぞれのレベルに合わせた充実したカリキュラムを用意しています。</p>
                 <ul class="curriculum-list">
-                    <li><i class="fas fa-code" style="color: var(--primary-color); margin-right: 10px;"></i><strong>基礎プログラミング</strong> <span>Pythonの基本からデータ構造、アルゴリズムまで基礎を徹底。</span></li>
-                    <li><i class="fas fa-brain" style="color: var(--primary-color); margin-right: 10px;"></i><strong>機械学習の基礎</strong> <span>統計学、線形代数、Scikit-learnを用いた基本的な機械学習モデルの実装。</span></li>
-                    <li><i class="fas fa-network-wired" style="color: var(--primary-color); margin-right: 10px;"></i><strong>深層学習とフレームワーク</strong> <span>TensorFlow/PyTorchを使ったニューラルネットワーク、CNN, RNN, Transformer。</span></li>
-                    <li><i class="fas fa-magic" style="color: var(--primary-color); margin-right: 10px;"></i><strong>生成AI入門</strong> <span>GAN, VAE, Diffusionモデルの理解と実装、最新の生成AIトレンド。</span></li>
-                    <li><i class="fas fa-project-diagram" style="color: var(--primary-color); margin-right: 10px;"></i><strong>実践プロジェクト</strong> <span>チームでのAIサービス開発、GitHubを活用したバージョン管理、デプロイ。</span></li>
-                    <li><i class="fas fa-briefcase" style="color: var(--primary-color); margin-right: 10px;"></i><strong>キャリア支援</strong> <span>ポートフォリオ作成、模擬面接、企業紹介など、あなたのキャリアをサポート。</span></li>
+                    <li><i class="fas fa-code" style="color: var(--secondary-color); margin-right: 10px;"></i><strong>基礎プログラミング</strong> <span>Pythonの基本からデータ構造、アルゴリズムまで基礎を徹底。</span></li>
+                    <li><i class="fas fa-brain" style="color: var(--secondary-color); margin-right: 10px;"></i><strong>機械学習の基礎</strong> <span>統計学、線形代数、Scikit-learnを用いた基本的な機械学習モデルの実装。</span></li>
+                    <li><i class="fas fa-network-wired" style="color: var(--secondary-color); margin-right: 10px;"></i><strong>深層学習とフレームワーク</strong> <span>TensorFlow/PyTorchを使ったニューラルネットワーク、CNN, RNN, Transformer。</span></li>
+                    <li><i class="fas fa-magic" style="color: var(--secondary-color); margin-right: 10px;"></i><strong>生成AI入門</strong> <span>GAN, VAE, Diffusionモデルの理解と実装、最新の生成AIトレンド。</span></li>
+                    <li><i class="fas fa-project-diagram" style="color: var(--secondary-color); margin-right: 10px;"></i><strong>実践プロジェクト</strong> <span>チームでのAIサービス開発、GitHubを活用したバージョン管理、デプロイ。</span></li>
+                    <li><i class="fas fa-briefcase" style="color: var(--secondary-color); margin-right: 10px;"></i><strong>キャリア支援</strong> <span>ポートフォリオ作成、模擬面接、企業紹介など、あなたのキャリアをサポート。</span></li>
                 </ul>
             </div>
         </section>
@@ -561,7 +564,7 @@
             <div class="container">
                 <h2>あなたも「創理」で、<br>AIプログラマーとしての未来を切り拓きませんか？</h2>
                 <p>まずは説明会にご参加いただくか、無料相談をご利用ください。</p>
-                <a href="#" class="btn" style="background-color: var(--secondary-color);">無料説明会に申し込む</a>
+                <a href="#" class="btn" style="background-color: var(--accent-color);">無料説明会に申し込む</a>
                 <a href="#" class="btn" style="background-color: transparent; border: 2px solid var(--white-color); margin-left: 20px;">資料をダウンロードする</a>
             </div>
         </section>
